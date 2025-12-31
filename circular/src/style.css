@@ -1,0 +1,59 @@
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+#root {
+    background-color:black;
+    position: relative;
+}
+
+.animated-text {
+    position: absolute;
+    bottom: 50px;
+    left: -100%;
+    font-size: 32px;
+    font-weight: bold;
+    white-space: nowrap;
+    animation: moveHorizontal 8s linear infinite;
+    z-index: 10;
+}
+
+.animated-text p {
+    margin: 0;
+    background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff, #06ffa5, #ffbe0b, #fb5607);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(255, 0, 110, 0.5);
+    animation: gradientShift 3s ease infinite;
+    filter: drop-shadow(0 0 10px rgba(131, 56, 236, 0.8));
+}
+
+@keyframes moveHorizontal {
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+@keyframes gradientShift {
+
+    0%,
+    100% {
+        background-position: 0% center;
+    }
+
+    50% {
+        background-position: 100% center;
+    }
+}
